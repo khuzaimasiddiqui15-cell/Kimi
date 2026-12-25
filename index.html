@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ElevateStep — Adjustable Height Insoles, 3–9cm</title>
+<meta name="description" content="Add up to 9cm of height invisibly. Adjustable air-cushion insoles, free US shipping, 30-day returns." />
+<style>
+  :root {
+    --ink: #09090b;
+    --muted: #52525b;
+    --line: #e4e4e7;
+    --bg: #ffffff;
+    --soft: #f4f4f5;
+    --accent: #e11d2e;
+    --accent-dark: #b91c1c;
+    --green: #15803d;
+    --radius: 18px;
+    --shadow-sm: 0 2px 10px rgba(0,0,0,.05);
+    --shadow-md: 0 14px 40px rgba(0,0,0,.09);
+    --shadow-lg: 0 28px 70px rgba(0,0,0,.16);
+    --perspective: 1200px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+  section { padding: 76px 0; position: relative; }
+  h1, h2, h3 { letter-spacing: -0.025em; line-height: 1.08; }
+  h1 { font-size: clamp(2.35rem, 6.2vw, 4.25rem); font-weight: 700; }
+  h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); font-weight: 700; }
+  h3 { font-size: 1.15rem; font-weight: 700; }
+  .eyebrow {
+    font-size: .76rem; text-transform: uppercase; letter-spacing: .18em;
+    color: var(--muted); font-weight: 700; margin-bottom: 10px;
+  }
+  .muted { color: var(--muted); }
+  .accent { color: var(--accent); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--ink); color: #fff; padding: 15px 24px; border-radius: 12px;
+    font-weight: 700; text-decoration: none; border: 0; cursor: pointer; font-size: 1rem;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,.14);
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(0,0,0,.2); }
+  .btn:active { transform: translateY(0); }
+  .btn.full { width: 100%; }
+  .btn.accent-btn { background: var(--accent); }
+  .btn.accent-btn:hover { background: var(--accent-dark); }
+
+  .grid { display: grid; gap: 24px; }
+  @media (min-width: 768px) {
+    .cols-2 { grid-template-columns: 1fr 1fr; }
+    .cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .cols-4 { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .card {
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
+    background: #fff; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: #d4d4d8;
+  }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px;
+    font-size: .78rem; font-weight: 600; color: #27272a; background: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Sticky top announcement */
+  .topbar {
+    background: var(--ink); color: #fff; text-align: center;
+    font-size: .8rem; padding: 9px 16px; letter-spacing: .03em;
+  }
+  .topbar strong { color: #fca5a5; }
+
+  /* HERO */
+  .hero { padding: 68px 0 42px; overflow: hidden; }
+  .hero-grid { display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 920px) {
+    .hero-grid { grid-template-columns: 1.05fr .95fr; }
+  }
+  .hero p.lead { font-size: 1.14rem; max-width: 580px; margin: 18px 0 24px; color: var(--muted); }
+  .trust { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+  /* 3D Hero Showcase */
+  .hero-3d-stage {
+    perspective: var(--perspective);
+    position: relative;
+    padding: 20px;
+  }
+  .hero-3d-stage::before {
+    content: "";
+    position: absolute; inset: 12% 8%;
+    background: radial-gradient(circle, rgba(225,29,46,.16) 0%, rgba(225,29,46,0) 68%);
+    filter: blur(26px); z-index: 0; pointer-events: none;
+  }
+  .tilt-card {
+    position: relative; z-index: 1;
+    background: #fff; border: 1px solid var(--line); border-radius: 24px;
+    padding: 14px; box-shadow: var(--shadow-lg);
+    transform-style: preserve-3d;
+    transition: transform .18s ease-out, box-shadow .25s ease;
+    will-change: transform;
+  }
+  .tilt-inner {
+    border-radius: 16px; overflow: hidden; background: var(--soft);
+    position: relative; aspect-ratio: 4 / 3;
+  }
+  .tilt-inner img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .35s ease;
+  }
+  .tilt-card:hover .tilt-inner img { transform: scale(1.04); }
+
+  .float-chip {
+    position: absolute; z-index: 2;
+    background: rgba(255,255,255,.94); backdrop-filter: blur(10px);
+    border: 1px solid var(--line); border-radius: 14px;
+    padding: 10px 14px; box-shadow: var(--shadow-md);
+    font-size: .8rem; font-weight: 700;
+    transform: translateZ(46px);
+  }
+  .chip-1 { top: 16px; left: -10px; }
+  .chip-2 { bottom: 20px; right: -8px; }
+  .chip-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+    display: inline-block; margin-right: 6px;
+  }
+
+  /* Interactive 3D Stack Visualizer */
+  .visualizer-box {
+    background: linear-gradient(180deg, #fafafa 0%, #f4f4f5 100%);
+    border: 1px solid var(--line); border-radius: 24px; padding: 26px;
+    box-shadow: var(--shadow-md);
+  }
+  .stack-3d-scene {
+    height: 220px; perspective: 900px; display: flex; align-items: center;
+    justify-content: center; position: relative; margin-bottom: 18px;
+  }
+  .stack-3d-group {
+    position: relative; width: 260px; height: 130px;
+    transform: rotateX(64deg) rotateZ(-36deg);
+    transform-style: preserve-3d;
+    transition: transform .55s cubic-bezier(.2,.8,.2,1);
+  }
+  .stack-3d-group:hover { transform: rotateX(56deg) rotateZ(-28deg); }
+  .layer-plate {
+    position: absolute; inset: 0;
+    border-radius: 28px;
+    background: linear-gradient(135deg, #27272a, #09090b);
+    border: 1.5px solid #3f3f46;
+    box-shadow: 0 14px 26px rgba(0,0,0,.35), inset 0 2px 6px rgba(255,255,255,.14);
+    transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s ease;
+    display: flex; align-items: center; justify-content: flex-end; padding-right: 18px;
+  }
+  .layer-plate::after {
+    content: "";
+    width: 44px; height: 16px; border-radius: 99px;
+    background: linear-gradient(90deg, #ef4444, #fca5a5);
+    box-shadow: 0 0 18px rgba(225,29,46,.65);
+    opacity: 0;
+  }
+  .layer-plate.base::after { opacity: 1; }
+  .layer-plate.l1 { transform: translateZ(0px); }
+  .layer-plate.l2 { transform: translateZ(22px); opacity: 0; }
+  .layer-plate.l3 { transform: translateZ(44px); opacity: 0; }
+  .layer-plate.l4 { transform: translateZ(66px); opacity: 0; }
+  .stack-3d-group[data-layers="2"] .l2 { transform: translateZ(24px); opacity: 1; }
+  .stack-3d-group[data-layers="3"] .l2 { transform: translateZ(24px); opacity: 1; }
+  .stack-3d-group[data-layers="3"] .l3 { transform: translateZ(48px); opacity: 1; }
+  .stack-3d-group[data-layers="4"] .l2 { transform: translateZ(24px); opacity: 1; }
+  .stack-3d-group[data-layers="4"] .l3 { transform: translateZ(48px); opacity: 1; }
+  .stack-3d-group[data-layers="4"] .l4 { transform: translateZ(72px); opacity: 1; }
+
+  /* Product Configurator */
+  .product-buy-card {
+    border: 1px solid var(--line); border-radius: 24px; padding: 26px;
+    background: #fff; box-shadow: var(--shadow-md);
+  }
+  .price-row { display: flex; align-items: baseline; gap: 10px; margin: 6px 0; }
+  .price-big { font-size: 2rem; font-weight: 800; letter-spacing: -.03em; }
+  .disclosure { font-size: .78rem; color: var(--muted); margin-top: 6px; }
+
+  .stack-buttons {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px;
+  }
+  .stack-btn {
+    border: 1.5px solid var(--line); background: #fff; border-radius: 12px;
+    padding: 12px 6px; cursor: pointer; text-align: center; transition: all .18s ease;
+  }
+  .stack-btn:hover { border-color: #a1a1aa; transform: translateY(-2px); }
+  .stack-btn.active {
+    border-color: var(--ink); background: var(--ink); color: #fff;
+    box-shadow: 0 8px 18px rgba(0,0,0,.18);
+  }
+  .stack-btn .h { font-weight: 800; font-size: 1rem; }
+  .stack-btn .l { font-size: .7rem; opacity: .75; }
+
+  .bundle-list button {
+    display: flex; justify-content: space-between; align-items: center;
+    width: 100%; border: 1.5px solid var(--line); background: #fff;
+    border-radius: 12px; padding: 14px 16px; cursor: pointer; margin-bottom: 8px;
+    font-size: .94rem; font-weight: 600; transition: all .18s ease; text-align: left;
+  }
+  .bundle-list button:hover { border-color: #a1a1aa; }
+  .bundle-list button.active {
+    border-color: var(--ink); background: #f4f4f5;
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+  .save-tag {
+    background: #fee2e2; color: #b91c1c; font-size: .72rem; font-weight: 800;
+    padding: 2px 8px; border-radius: 999px; margin-left: 6px;
+  }
+
+  .check {
+    display: flex; gap: 9px; font-size: .84rem; align-items: flex-start;
+    margin-top: 12px; color: #3f3f46;
+  }
+  .check input { margin-top: 3px; accent-color: var(--ink); }
+
+  /* 3D Perspective Gallery */
+  .gallery-tabs {
+    display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 24px;
+  }
+  .gallery-tab {
+    border: 1px solid var(--line); background: #fff; border-radius: 999px;
+    padding: 8px 16px; font-size: .84rem; font-weight: 600; cursor: pointer;
+    transition: all .18s ease;
+  }
+  .gallery-tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .gallery-grid {
+    display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    perspective: 1400px;
+  }
+  .photo-card {
+    border-radius: 20px; overflow: hidden; border: 1px solid var(--line);
+    background: #fff; box-shadow: var(--shadow-sm);
+    transform-style: preserve-3d;
+    transition: transform .22s ease, box-shadow .22s ease;
+    cursor: pointer;
+  }
+  .photo-card:hover {
+    transform: translateY(-6px) rotateX(3deg);
+    box-shadow: var(--shadow-lg);
+  }
+  .photo-card .img-wrap {
+    aspect-ratio: 16 / 10; background: #f4f4f5; overflow: hidden; position: relative;
+  }
+  .photo-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+  .photo-card:hover img { transform: scale(1.05); }
+  .photo-card .caption { padding: 14px 16px; }
+  .photo-card .caption h3 { font-size: 1rem; }
+  .photo-card .caption p { font-size: .84rem; color: var(--muted); margin-top: 4px; }
+
+  /* Feature Split Cards using uploaded photos */
+  .feature-showcase {
+    display: grid; gap: 24px; margin-top: 30px;
+  }
+  @media (min-width: 860px) {
+    .feature-showcase { grid-template-columns: 1fr 1fr; }
+  }
+  .feature-banner {
+    border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+    background: #fff; box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column;
+    transition: transform .22s ease, box-shadow .22s ease;
+  }
+  .feature-banner:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .feature-banner .media { background: #f4f4f5; aspect-ratio: 16/10; overflow: hidden; }
+  .feature-banner img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+  .feature-banner:hover img { transform: scale(1.04); }
+  .feature-banner .body { padding: 20px 22px; }
+  .feature-banner .body p { color: var(--muted); font-size: .92rem; margin-top: 6px; }
+
+  /* Comparison Table */
+  .table-wrap { overflow-x: auto; margin-top: 22px; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+  table { width: 100%; border-collapse: collapse; font-size: .93rem; min-width: 560px; }
+  th, td { padding: 15px 14px; border-bottom: 1px solid var(--line); text-align: left; }
+  tr:last-child td { border-bottom: 0; }
+  th { background: #fafafa; font-weight: 700; }
+  td.yes { color: var(--green); font-weight: 700; }
+  td.no { color: #a1a1aa; }
+
+  /* Fit Quiz */
+  .quiz-card {
+    border: 1px solid var(--line); border-radius: 22px; padding: 26px;
+    background: #fff; box-shadow: var(--shadow-sm); margin-top: 22px;
+  }
+  .quiz-pill {
+    border: 1.5px solid var(--line); background: #fff; border-radius: 999px;
+    padding: 9px 16px; cursor: pointer; margin: 0 8px 8px 0; font-size: .9rem;
+    font-weight: 600; transition: all .16s ease;
+  }
+  .quiz-pill:hover { border-color: #a1a1aa; }
+  .quiz-pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* Reviews */
+  .stars { color: #f59e0b; letter-spacing: 2px; font-size: 1rem; }
+  .avatar {
+    width: 34px; height: 34px; border-radius: 50%; background: #e4e4e7;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: .82rem; font-weight: 800; margin-right: 8px;
+  }
+
+  /* FAQ */
+  details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+  summary {
+    cursor: pointer; font-weight: 700; list-style: none;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--muted); font-size: 1.3rem; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { margin-top: 10px; color: var(--muted); font-size: .95rem; }
+
+  /* Sticky Mobile Buy Bar */
+  .sticky-buy {
+    display: none; position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--ink); color: #fff; padding: 12px 18px;
+    align-items: center; justify-content: space-between; z-index: 40;
+    box-shadow: 0 -8px 24px rgba(0,0,0,.25);
+  }
+  .sticky-buy a {
+    background: #fff; color: var(--ink); padding: 10px 18px;
+    border-radius: 10px; text-decoration: none; font-weight: 800;
+  }
+  @media (max-width: 767px) {
+    .sticky-buy.show { display: flex; }
+  }
+
+  /* Cookie Banner */
+  .cookie {
+    position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+    border-top: 1px solid var(--line); padding: 16px 20px;
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+    justify-content: space-between; font-size: .85rem; z-index: 60;
+    box-shadow: 0 -6px 24px rgba(0,0,0,.08);
+  }
+  .cookie .actions { display: flex; gap: 8px; }
+  .cookie button {
+    padding: 10px 16px; border-radius: 10px; cursor: pointer;
+    border: 1px solid var(--line); background: #fff; font-weight: 600;
+  }
+  .cookie button.accept { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* Lightbox modal */
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(9,9,11,.88);
+    display: none; align-items: center; justify-content: center;
+    z-index: 80; padding: 24px; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 92vw; max-height: 88vh; border-radius: 16px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.6);
+  }
+
+  footer {
+    border-top: 1px solid var(--line); padding: 40px 0 72px;
+    font-size: .82rem; color: var(--muted); background: #fafafa;
+  }
+  footer nav { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
+  footer a { text-decoration: underline; }
+
+  /* Fallback image placeholder */
+  .fallback-img {
+    width: 100%; height: 100%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 16px;
+    background: linear-gradient(135deg, #18181b 0%, #27272a 100%);
+    color: #fff; text-align: center; font-weight: 700; font-size: .9rem;
+  }
+  .fallback-img span { font-size: .74rem; color: #a1a1aa; font-weight: 500; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <strong>FREE US SHIPPING</strong> · 30-Day Fit Guarantee · Up to 9cm (3.5") Discreet Lift
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Rise without being seen</p>
+      <h1>Add up to <span class="accent">9cm</span> of height.<br/>Invisibly.</h1>
+      <p class="lead">Adjustable air-cushion insoles. Stack 1–4 layers for 3, 5, 7 or 9cm of heel lift, trim to size, and drop them into the shoes you already own.</p>
+      <div class="trust">
+        <span class="badge">🇺🇸 Free US shipping</span>
+        <span class="badge">↩️ 30-day returns</span>
+        <span class="badge">🔒 Secure checkout</span>
+        <span class="badge">💬 24h support</span>
+      </div>
+    </div>
+
+    <!-- 3D Tilt Hero Card -->
+    <div class="hero-3d-stage">
+      <div class="float-chip chip-1"><span class="chip-dot"></span>U-Shaped Air Cushion</div>
+      <div class="float-chip chip-2">🔥 3–9cm Adjustable</div>
+      <div class="tilt-card" id="heroTilt">
+        <div class="tilt-inner">
+          <img src="images/5.jpg" alt="Stand taller before and after with ElevateStep"
+               onerror="this.outerHTML='<div class=&quot;fallback-img&quot;>Before &amp; After Height Boost<span>Add images/5.jpg to show photo</span></div>'" />
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- PRODUCT CONFIGURATOR + 3D STACK VISUALIZER -->
+<section id="buy" style="padding-top:24px;">
+  <div class="wrap grid cols-2" style="align-items:start;">
+    <!-- Interactive 3D Stack -->
+    <div class="visualizer-box">
+      <p class="eyebrow">Interactive 3D Preview</p>
+      <h3>See your lift stack in 3D</h3>
+      <div class="stack-3d-scene">
+        <div class="stack-3d-group" id="stack3d" data-layers="1">
+          <div class="layer-plate base l1"></div>
+          <div class="layer-plate l2"></div>
+          <div class="layer-plate l3"></div>
+          <div class="layer-plate l4"></div>
+        </div>
+      </div>
+      <p class="muted" style="font-size:.88rem; text-align:center;" id="stack-desc">
+        <strong>1 Layer (3cm / ~1.5")</strong> — Subtle everyday boost, fits most shoes.
+      </p>
+
+      <div style="margin-top:20px; border-top:1px solid var(--line); padding-top:16px;">
+        <p style="font-size:.82rem; font-weight:700; margin-bottom:8px;">Quick view actual heights:</p>
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px;">
+          <button class="quiz-pill" style="margin:0; padding:8px 6px; font-size:.78rem;" onclick="setLift(3)">3cm</button>
+          <button class="quiz-pill" style="margin:0; padding:8px 6px; font-size:.78rem;" onclick="setLift(5)">5cm</button>
+          <button class="quiz-pill" style="margin:0; padding:8px 6px; font-size:.78rem;" onclick="setLift(7)">7cm</button>
+          <button class="quiz-pill" style="margin:0; padding:8px 6px; font-size:.78rem;" onclick="setLift(9)">9cm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Buy Box -->
+    <div class="product-buy-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="font-size:1.55rem;">ElevateStep Air Insole</h2>
+        <span class="badge" style="background:#fef2f2; border-color:#fecaca; color:#b91c1c;">Best Seller</span>
+      </div>
+
+      <div class="price-row">
+        <span class="price-big" id="price-big">$19.99</span>
+        <span class="muted" id="unit-note">per pair · all heights included</span>
+      </div>
+      <p class="disclosure">Actual standing height increase is typically 60–80% of listed lift, depending on shoe and foot.</p>
+
+      <p style="margin:22px 0 6px; font-weight:800; font-size:.9rem;">1 · Choose your lift</p>
+      <div class="stack-buttons" id="stack-buttons">
+        <button class="stack-btn active" data-h="3" data-in="~1.5&quot;" data-desc="Subtle everyday boost, fits most shoes.">
+          <div class="h">3cm</div><div class="l">~1.5" · 1 layer</div>
+        </button>
+        <button class="stack-btn" data-h="5" data-in="~2.0&quot;" data-desc="Most popular choice — comfortable all-day wear.">
+          <div class="h">5cm</div><div class="l">~2.0" · 2 layers</div>
+        </button>
+        <button class="stack-btn" data-h="7" data-in="~2.75&quot;" data-desc="Serious height boost — best for boots or roomier shoes.">
+          <div class="h">7cm</div><div class="l">~2.75" · 3 layers</div>
+        </button>
+        <button class="stack-btn" data-h="9" data-in="~3.5&quot;" data-desc="Maximum lift — 4 layers for maximum discreet height.">
+          <div class="h">9cm</div><div class="l">~3.5" · 4 layers</div>
+        </button>
+      </div>
+
+      <p style="margin:22px 0 6px; font-weight:800; font-size:.9rem;">2 · Choose your bundle</p>
+      <div class="bundle-list" id="bundle-list">
+        <button data-q="1" data-p="19.99" class="active">
+          <span>1 pair</span><span>$19.99</span>
+        </button>
+        <button data-q="2" data-p="34.99">
+          <span>2 pairs <span class="save-tag">SAVE $5</span></span><span>$34.99</span>
+        </button>
+        <button data-q="3" data-p="49.99">
+          <span>3 pairs <span class="save-tag">SAVE $10 + FREE LAYER PACK</span></span><span>$49.99</span>
+        </button>
+      </div>
+
+      <p id="price-line" style="font-weight:800; margin:14px 0 8px; font-size:.98rem;">
+        Total: $19.99 · 3cm (~1.5") · 1 pair
+      </p>
+
+      <button class="btn full accent-btn" id="add">Add to cart — Free US shipping</button>
+
+      <label class="check">
+        <input type="checkbox" id="tos" />
+        <span>I agree to the <a href="/terms">Terms of Service</a> and <a href="/returns">Return Policy</a>.</span>
+      </label>
+      <p class="disclosure" id="tos-msg" style="display:none; color:#dc2626; font-weight:700;">
+        Please accept the Terms of Service and Return Policy to continue.
+      </p>
+
+      <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--line); display:flex; gap:8px; flex-wrap:wrap; font-size:.78rem; color:var(--muted);">
+        <span>🔒 SSL Secure Checkout</span>
+        <span>·</span>
+        <span>💳 Visa / MC / Amex / PayPal / Apple Pay</span>
+        <span>·</span>
+        <span>📦 Ships from US</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO SHOWCASE WITH 3D CARDS -->
+<section style="background:#fafafa; border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <p class="eyebrow">Real Product Photos</p>
+    <h2>Engineered for every step.</h2>
+    <p class="muted" style="margin-top:8px; max-width:620px;">Tap any photo to inspect the air cushion, locking buckle, trim lines and height measurements up close.</p>
+
+    <div class="gallery-tabs">
+      <button class="gallery-tab active" data-filter="all">All Features</button>
+      <button class="gallery-tab" data-filter="comfort">Air Cushion & Comfort</button>
+      <button class="gallery-tab" data-filter="fit">Fit & Trim</button>
+      <button class="gallery-tab" data-filter="height">3–9cm Heights</button>
+    </div>
+
+    <div class="gallery-grid" id="gallery-grid">
+      <!-- 1 -->
+      <div class="photo-card" data-cat="comfort" onclick="openLightbox('images/1.jpg')">
+        <div class="img-wrap">
+          <img src="images/1.jpg" alt="Soft and comfortable flexible insole"
+               onerror="this.outerHTML='<div class=&quot;fallback-img&quot;>Soft &amp; Comfortable Bend<span>images/1.jpg</span></div>'" />
+        </div>
+        <div class="caption">
+          <h3>Soft & flexible material</h3>
+          <p>Bends with your foot all day without stiffness.</p>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="photo-card" data-cat="comfort" onclick="openLightbox('images/3.jpg')">
+        <div class="img-wrap">
+          <img src="images/3.jpg" alt="U-shaped air cushion heel damping"
+               onerror="this.outerHTML='<div class=&quot;fallback-img&quot;>U-Shaped Air Cushion<span>images/3.jpg</span></div>'" />
+        </div>
+        <div class="caption">
+          <h3>U-shaped air cushion</h3>
+          <p>Red heel cushion absorbs impact and decompresses every step.</p>
+        </div>
+      </div>
+
+      <!-- 4 -->
